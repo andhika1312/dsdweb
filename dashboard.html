@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Deadly Sins Disciples</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="loading" class="loader">Memuat dashboard...</div>
+
+  <div class="dash" id="dashRoot" style="display:none;">
+    <!-- SIDEBAR -->
+    <aside class="dash-side">
+      <div class="brand"><img src="assets/logo.png" alt="DSD">DSD</div>
+      <div class="who">
+        <div class="name" id="whoName">-</div>
+        <span class="role-tag" id="whoRole">-</span>
+      </div>
+      <nav class="dash-nav">
+        <a data-view="overview" class="active">Ringkasan</a>
+        <a data-view="vault">Berangkas</a>
+        <a data-view="finance">Keuangan Kota</a>
+        <a data-view="reports">Laporan</a>
+        <a data-view="members" id="navMembers">Anggota</a>
+        <a data-view="settings" id="navSettings">Pengaturan</a>
+      </nav>
+      <a href="index.html" class="btn btn-ghost btn-small" style="margin-bottom:8px; justify-content:center;">Lihat Situs Utama</a>
+      <button class="btn btn-danger btn-small logout" id="logoutBtn">Keluar</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main">
+
+      <!-- OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="dash-header">
+          <div><h1>Ringkasan</h1><p>Kondisi keluarga secara garis besar, update langsung.</p></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="label">Total Item Berangkas</div><div class="value" id="statVaultItems">0</div><div class="sub" id="statVaultUnits">0 unit total</div></div>
+          <div class="stat-card"><div class="label">Kas Kota</div><div class="value" id="statFinance">Rp 0</div><div class="sub">Saldo saat ini</div></div>
+          <div class="stat-card"><div class="label">Total Anggota</div><div class="value" id="statMembers">0</div><div class="sub">Semua jenjang</div></div>
+          <div class="stat-card"><div class="label">Aktivitas Hari Ini</div><div class="value" id="statLogsToday">0</div><div class="sub">Update tercatat</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Aktivitas Terbaru</h2><span class="sub">5 update terakhir</span></div>
+          <div id="overviewLogs"><div class="empty-state">Belum ada aktivitas.</div></div>
+        </div>
+      </section>
+
+      <!-- VAULT -->
+      <section class="view" id="view-vault">
+        <div class="dash-header">
+          <div><h1>Berangkas</h1><p>Stok senjata, barang, dan aset. Update otomatis terjumlah untuk semua anggota.</p></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Tambah / Perbarui Stok</h2></div>
+          <form class="inline-form" id="vaultForm">
+            <div class="field">
+              <label>Nama Item</label>
+              <input type="text" id="vaultItemName" placeholder="Contoh: Weed" list="vaultSuggestions" required>
+              <datalist id="vaultSuggestions"></datalist>
+            </div>
+            <div class="field" style="max-width:130px;">
+              <label>Aksi</label>
+              <select id="vaultAction">
+                <option value="add">Tambah (+)</option>
+                <option value="remove">Kurangi (-)</option>
+              </select>
+            </div>
+            <div class="field" style="max-width:130px;">
+              <label>Jumlah</label>
+              <input type="number" id="vaultQty" min="1" required>
+            </div>
+            <div class="field" style="flex:1; min-width:180px;">
+              <label>Catatan (opsional)</label>
+              <input type="text" id="vaultNote" placeholder="Contoh: hasil racik malam ini">
+            </div>
+            <button type="submit" class="btn btn-solid">Simpan</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Isi Berangkas</h2><span class="sub" id="vaultCount">0 jenis item</span></div>
+          <table>
+            <thead><tr><th>Item</th><th>Jumlah</th><th>Update Terakhir</th><th>Oleh</th></tr></thead>
+            <tbody id="vaultTable"></tbody>
+          </table>
+          <div id="vaultEmpty" class="empty-state">Berangkas masih kosong.</div>
+        </div>
+      </section>
+
+      <!-- FINANCE -->
+      <section class="view" id="view-finance">
+        <div class="dash-header">
+          <div><h1>Keuangan Kota</h1><p>Catat pemasukan &amp; pengeluaran kas keluarga.</p></div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:1fr;">
+          <div class="stat-card"><div class="label">Saldo Saat Ini</div><div class="value" id="financeBalance">Rp 0</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Catat Transaksi</h2></div>
+          <form class="inline-form" id="financeForm">
+            <div class="field" style="max-width:150px;">
+              <label>Jenis</label>
+              <select id="financeType">
+                <option value="in">Pemasukan (+)</option>
+                <option value="out">Pengeluaran (-)</option>
+              </select>
+            </div>
+            <div class="field" style="max-width:170px;">
+              <label>Jumlah (Rp)</label>
+              <input type="number" id="financeAmount" min="1" required>
+            </div>
+            <div class="field" style="flex:1; min-width:200px;">
+              <label>Keterangan</label>
+              <input type="text" id="financeNote" placeholder="Contoh: setoran hasil lapak" required>
+            </div>
+            <button type="submit" class="btn btn-solid">Catat</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Riwayat Transaksi</h2></div>
+          <table>
+            <thead><tr><th>Tanggal</th><th>Jenis</th><th>Jumlah</th><th>Keterangan</th><th>Oleh</th></tr></thead>
+            <tbody id="financeTable"></tbody>
+          </table>
+          <div id="financeEmpty" class="empty-state">Belum ada transaksi.</div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="view" id="view-reports">
+        <div class="dash-header">
+          <div><h1>Laporan Aktivitas</h1><p>Semua perubahan berangkas &amp; keuangan tercatat otomatis di sini.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Log Lengkap</h2>
+            <select id="reportFilter" style="background:var(--black);border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:3px;font-family:var(--f-body);">
+              <option value="all">Semua</option>
+              <option value="vault">Berangkas</option>
+              <option value="finance">Keuangan</option>
+              <option value="members">Anggota</option>
+            </select>
+          </div>
+          <div id="reportLogs"><div class="empty-state">Belum ada aktivitas.</div></div>
+        </div>
+      </section>
+
+      <!-- MEMBERS (OG only) -->
+      <section class="view" id="view-members">
+        <div class="dash-header">
+          <div><h1>Anggota &amp; Struktur</h1><p>Atur susunan jenjang yang tampil di halaman utama. Khusus role OG.</p></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Tambah Anggota Baru</h2><span class="sub">Bikin akun login + kartu di halaman utama sekaligus</span></div>
+          <form id="memberForm">
+            <div class="inline-form" style="margin-bottom:14px;">
+              <div class="field"><label>Nama</label><input type="text" id="mName" required></div>
+              <div class="field"><label>Jenjang</label>
+                <select id="mTier">
+                  <option value="original_satans">Original Satans</option>
+                  <option value="hood_president">Hood President</option>
+                  <option value="young_satans">Young Satans</option>
+                  <option value="locals" selected>Locals</option>
+                </select>
+              </div>
+              <div class="field"><label>Jabatan (opsional)</label><input type="text" id="mTitle" placeholder="Contoh: Sesepuh"></div>
+            </div>
+            <div class="inline-form" style="margin-bottom:14px;">
+              <div class="field"><label>URL Foto (opsional)</label><input type="url" id="mPhoto" placeholder="https://..."></div>
+              <div class="field"><label>Role Dashboard</label>
+                <select id="mRole">
+                  <option value="og">OG</option>
+                  <option value="under_og">Under OG</option>
+                  <option value="local" selected>Local</option>
+                </select>
+              </div>
+            </div>
+            <div class="inline-form" style="margin-bottom:14px;">
+              <div class="field"><label>Email Login</label><input type="email" id="mEmail" required></div>
+              <div class="field"><label>Kata Sandi Awal</label><input type="text" id="mPass" required placeholder="min. 6 karakter"></div>
+            </div>
+            <button type="submit" class="btn btn-solid">Buat Anggota</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Daftar Anggota</h2></div>
+          <div id="memberList"></div>
+          <div id="memberEmpty" class="empty-state">Belum ada anggota terdaftar.</div>
+        </div>
+      </section>
+
+      <!-- SETTINGS (OG only) -->
+      <section class="view" id="view-settings">
+        <div class="dash-header">
+          <div><h1>Pengaturan</h1><p>Sambungan Discord webhook untuk notifikasi otomatis. Khusus role OG.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Discord Webhook</h2><span class="sub">Setiap update berangkas / keuangan / anggota akan dikirim ke sini</span></div>
+          <form id="settingsForm">
+            <div class="field"><label>Webhook URL</label>
+              <input type="url" id="webhookUrl" placeholder="https://discord.com/api/webhooks/...">
+            </div>
+            <button type="submit" class="btn btn-solid btn-small">Simpan Webhook</button>
+            <button type="button" class="btn btn-ghost btn-small" id="testWebhookBtn">Kirim Tes</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

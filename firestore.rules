@@ -1,0 +1,69 @@
+rules_version = '2';
+
+// ============================================================
+// ATURAN KEAMANAN FIRESTORE — DEADLY SINS DISCIPLES
+// Tempel seluruh isi file ini ke:
+// Firebase Console -> Firestore Database -> Rules -> Publish
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isOG() {
+      return isLoggedIn() && myRole() == 'og';
+    }
+
+    // Struktur anggota (foto, nama, rank) - PUBLIC bisa baca (dipakai di
+    // halaman utama), tapi cuma OG yang boleh ubah/tambah/hapus.
+    match /members/{memberId} {
+      allow read: if true;
+      allow write: if isOG();
+    }
+
+    // Profil akun login (role tiap user) - user boleh baca datanya sendiri,
+    // OG boleh baca/tulis semua (buat naik/turunin role).
+    match /users/{userId} {
+      allow read: if isLoggedIn() && (request.auth.uid == userId || isOG());
+      allow create: if isOG();
+      allow update: if isOG();
+      allow delete: if isOG();
+    }
+
+    // Berangkas / armory - semua role yang login boleh baca & update jumlah
+      // item (nambah stok), tapi HAPUS item cuma OG.
+    match /vault/{itemId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isLoggedIn();
+      allow delete: if isOG();
+    }
+
+    // Keuangan kota - semua role login boleh baca & catat transaksi,
+    // cuma OG yang boleh reset/hapus saldo.
+    match /finance/{docId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isLoggedIn();
+      allow delete: if isOG();
+    }
+
+    // Log aktivitas (laporan) - semua yang login boleh baca & nambah log,
+    // gak ada yang boleh edit/hapus log (biar gak dimanipulasi).
+    match /logs/{logId} {
+      allow read: if isLoggedIn();
+      allow create: if isLoggedIn();
+      allow update, delete: if false;
+    }
+
+    // Pengaturan webhook Discord dll - cuma OG yang boleh baca & ubah.
+    match /settings/{docId} {
+      allow read: if isOG();
+      allow write: if isOG();
+    }
+  }
+}

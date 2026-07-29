@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadly Sins Disciples</title>
+<meta name="description" content="Deadly Sins Disciples — badside FiveM.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="grunge-bg">
+
+  <header class="navbar">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="DSD">DSD</a>
+    <nav>
+      <a href="#culture">Culture</a>
+      <a href="#hierarchy">Struktur</a>
+      <a href="login.html" class="btn btn-solid">Masuk Anggota</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="logo-mark" src="assets/logo.png" alt="Deadly Sins Disciples">
+    <div class="eyebrow">Est. di jalanan &mdash; bukan di atas kertas</div>
+    <p class="lead">Tujuh dosa, satu keluarga. Deadly Sins Disciples berdiri dari darah, loyalitas,
+      dan kota yang gak pernah kasih ampun ke orang lemah.</p>
+    <div class="cta-row">
+      <a href="#culture" class="btn btn-ghost">Baca Sejarah</a>
+      <a href="login.html" class="btn btn-solid">Masuk Anggota</a>
+    </div>
+    <div class="scroll-hint"><span></span>SCROLL</div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- CULTURE -->
+  <section id="culture">
+    <div class="section-head">
+      <div class="kicker">Asal Mula</div>
+      <h2>Culture &amp; Sejarah</h2>
+      <p>Ini bukan sekadar geng. Ini keluarga yang lahir dari jalanan yang gak pernah baik sama siapa-siapa.</p>
+    </div>
+
+    <div class="container culture-grid">
+      <div class="oath">
+        <h3>Dari Mana Kami Berasal</h3>
+        <p>Deadly Sins Disciples lahir dari sekumpulan orang yang dibuang kota, ditinggal sistem,
+          dan gak punya siapa-siapa selain satu sama lain. Nama <b>"Deadly Sins"</b> diambil dari
+          tujuh dosa manusia — karena kami gak pernah pura-pura suci. Kami bangga sama apa yang kota
+          takut ngaku: rakus akan kekuasaan, murka saat dikhianati, dan bangga sama darah yang kami bela.</p>
+        <p>Berdiri dari nol, tanpa nama besar, tanpa dukungan siapa pun — cuma modal nyali dan
+          kepercayaan ke saudara di samping. Dari situ jaringan ini tumbuh, wilayah demi wilayah,
+          sampai jadi kekuatan yang diperhitungkan di jalanan kota.</p>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="num">01</div>
+          <div><h4>Loyalitas di Atas Segalanya</h4>
+            <p>Saudara di sini gak bisa dibeli. Sekali pegang darah DSD, keluarga ini yang jaga balik.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="num">02</div>
+          <div><h4>Kota Adalah Milik Kami</h4>
+            <p>Setiap sudut jalan yang kami pegang, dijaga dan dibela — bukan cuma buat diri sendiri, buat keluarga.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="num">03</div>
+          <div><h4>Hormat Dibangun, Bukan Diminta</h4>
+            <p>Naik pangkat di sini karena kerja dan kesetiaan yang dibuktikan di jalan, bukan omongan kosong.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="num">04</div>
+          <div><h4>Diam Itu Senjata</h4>
+            <p>Apa yang terjadi di internal, selesai di internal. Berangkas, rencana, saudara — semua terlindungi.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- HIERARCHY -->
+  <section id="hierarchy">
+    <div class="section-head">
+      <div class="kicker">Rantai Komando</div>
+      <h2>Struktur Keluarga</h2>
+      <p>Dari yang membangun fondasi sampai yang menjaga jalanan hari ini.</p>
+    </div>
+
+    <div class="container hierarchy" id="hierarchyWrap">
+      <!-- diisi otomatis oleh js/main.js dari Firestore -->
+      <div class="loader" style="min-height:200px;">Memuat struktur...</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand-mini">Deadly Sins Disciples</div>
+    <p>&copy; <span id="year"></span> DSD — Halaman ini khusus untuk kalangan sendiri dan anggota terverifikasi.</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/main.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
